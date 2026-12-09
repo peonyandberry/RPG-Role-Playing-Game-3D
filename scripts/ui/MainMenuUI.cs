@@ -42,12 +42,12 @@ namespace RPG3D.UI
 
         private void BuildLayout()
         {
-            SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            UiLayout.MakeFullRect(this);
 
             // Latar gelap slate penuh skrin
             var backdrop = new PanelContainer();
             backdrop.AddThemeStyleboxOverride("panel", BackdropStyle);
-            backdrop.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            UiLayout.MakeFullRect(backdrop);
             AddChild(backdrop);
 
             // Panel menu tengah

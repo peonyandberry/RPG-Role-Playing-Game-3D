@@ -60,10 +60,10 @@ namespace RPG3D.UI
 
         private void BuildLayout()
         {
-            SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            UiLayout.MakeFullRect(this);
 
             var dim = new ColorRect { Color = new Color(0, 0, 0, 0.55f) };
-            dim.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            UiLayout.MakeFullRect(dim);
             AddChild(dim);
 
             BuildPausePanel();

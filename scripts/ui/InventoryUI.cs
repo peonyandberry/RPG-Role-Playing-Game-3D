@@ -64,10 +64,10 @@ namespace RPG3D.UI
 
         private void BuildLayout()
         {
-            SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            UiLayout.MakeFullRect(this);
 
             var dim = new ColorRect { Color = new Color(0, 0, 0, 0.45f) };
-            dim.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            UiLayout.MakeFullRect(dim);
             AddChild(dim);
 
             var panel = new PanelContainer { Name = "InventoryPanel" };

@@ -51,7 +51,7 @@ namespace RPG3D.UI
 
         private void BuildLayout()
         {
-            SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            UiLayout.MakeFullRect(this);
             MouseFilter = MouseFilterEnum.Ignore;
 
             var panel = new PanelContainer { Name = "DialoguePanel" };

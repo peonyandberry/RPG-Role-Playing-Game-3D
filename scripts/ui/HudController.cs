@@ -83,7 +83,7 @@ namespace RPG3D.UI
 
         private void BuildLayout()
         {
-            SetAnchorsPreset(Control.LayoutPreset.FullRect);
+            UiLayout.MakeFullRect(this);
             MouseFilter = MouseFilterEnum.Ignore;
 
             // --- Panel status pemain (kiri atas) ---
