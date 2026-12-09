@@ -133,11 +133,6 @@ namespace RPG3D.Autoloads
                 _currentLineIndex,
                 _currentLines.Length);
 
-            // Paparkan dialog sebagai notifikasi (boleh dibaca sebelum UI dialog Fasa 6 siap)
-            EventBus.Instance?.EmitSignal(
-                EventBus.SignalName.NotificationRequested,
-                $"{_activeDialogue.NpcName}: \"{line}\"");
-
             _currentLineIndex++;
         }
 

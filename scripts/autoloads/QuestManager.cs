@@ -40,6 +40,11 @@ namespace RPG3D.Autoloads
 
         public IReadOnlyDictionary<string, QuestProgress> ActiveQuests => _activeQuests;
 
+        /// <summary>
+        /// Senarai ID quest yang telah diserahkan (untuk paparan Quest Log).
+        /// </summary>
+        public IReadOnlyCollection<string> GetCompletedQuestIds() => _completedQuests;
+
         public override void _EnterTree()
         {
             if (Instance != null && Instance != this)

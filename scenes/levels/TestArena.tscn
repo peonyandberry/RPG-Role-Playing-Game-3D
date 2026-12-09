@@ -1,8 +1,9 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/characters/Player.tscn" id="1_player_scene"]
 [ext_resource type="PackedScene" path="res://scenes/characters/SlimeEnemy.tscn" id="2_slime_scene"]
 [ext_resource type="PackedScene" path="res://scenes/characters/VillageElder.tscn" id="3_elder_scene"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameUI.tscn" id="4_game_ui"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
 sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
@@ -80,3 +81,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -14)
 
 [node name="VillageElder" parent="." instance=ExtResource("3_elder_scene")]
 transform = Transform3D(0.968148, 0, 0.25038, 0, 1, 0, -0.25038, 0, 0.968148, 3, 0.2, -2.5)
+
+[node name="GameUI" parent="." instance=ExtResource("4_game_ui")]
