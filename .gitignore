@@ -2,14 +2,28 @@
 .godot/
 /android/
 
-# Imported translations (automatically generated from CSV files)
-*.translation
-
-# Mono-specific ignores
+# C# / .NET / Mono specific ignores
 .mono/
 data_*/
 mono_crash.*.json
+*.csproj
+*.sln
+*.user
+*.suo
+*.cache
+bin/
+obj/
+.vs/
+.vscode/
 
-# System/tool-specific ignores
-.directory/
-*~
+# Exported builds
+builds/
+exports/
+*.exe
+*.pck
+*.zip
+*.tar.gz
+
+# OS generated files
+.DS_Store
+Thumbs.db
