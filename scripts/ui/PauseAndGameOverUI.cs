@@ -107,6 +107,11 @@ namespace RPG3D.UI
             quitButton.CustomMinimumSize = new Vector2(280, 42);
             quitButton.Pressed += OnQuitPressed;
             vbox.AddChild(quitButton);
+
+            var pauseMainMenuButton = new Button { Text = "Main Menu" };
+            pauseMainMenuButton.CustomMinimumSize = new Vector2(280, 42);
+            pauseMainMenuButton.Pressed += OnMainMenuPressed;
+            vbox.AddChild(pauseMainMenuButton);
         }
 
         private void BuildGameOverPanel()
@@ -141,6 +146,11 @@ namespace RPG3D.UI
             tryAgainButton.CustomMinimumSize = new Vector2(280, 42);
             tryAgainButton.Pressed += OnTryAgainPressed;
             vbox.AddChild(tryAgainButton);
+
+            var gameOverMainMenuButton = new Button { Text = "Main Menu" };
+            gameOverMainMenuButton.CustomMinimumSize = new Vector2(280, 42);
+            gameOverMainMenuButton.Pressed += OnMainMenuPressed;
+            vbox.AddChild(gameOverMainMenuButton);
         }
 
         private void OnResumePressed()
@@ -157,6 +167,14 @@ namespace RPG3D.UI
         private void OnQuitPressed()
         {
             GetTree().Quit();
+        }
+
+        private void OnMainMenuPressed()
+        {
+            _pausePanel.Visible = false;
+            _gameOverPanel.Visible = false;
+            GameManager.Instance.SetGameState(GameManager.GameState.Playing);
+            GetTree().ChangeSceneToFile("res://scenes/ui/MainMenu.tscn");
         }
 
         private void OnTryAgainPressed()

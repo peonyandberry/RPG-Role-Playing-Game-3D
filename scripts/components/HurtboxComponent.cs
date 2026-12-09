@@ -1,4 +1,6 @@
 using Godot;
+using RPG3D.Autoloads;
+using RPG3D.UI;
 using System;
 
 namespace RPG3D.Components
@@ -33,6 +35,14 @@ namespace RPG3D.Components
             if (hitbox.OwnerBody != null && hitbox.OwnerBody == OwnerBody) return;
 
             HealthStats?.TakeDamage(hitbox.Damage);
+
+            // Mainkan SFX timpakan dan spawn nombor kerosakan terapung 3D
+            AudioManager.Instance?.PlayHitImpact();
+
+            var damageNumber = new FloatingDamageNumber();
+            damageNumber.Initialize(hitbox.Damage, isCriticalOrPlayerHit: true);
+            GetTree().CurrentScene.AddChild(damageNumber);
+            damageNumber.GlobalPosition = GlobalPosition + new Vector3(0, 0.7f, 0);
 
             // Arah knockback: daripada penyerang kepada penerima
             Vector3 direction = Vector3.Zero;

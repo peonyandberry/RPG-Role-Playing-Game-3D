@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="RPG (Role-Playing Game) 3D"
-run/main_scene="res://scenes/levels/TestArena.tscn"
+run/main_scene="res://scenes/ui/MainMenu.tscn"
 config/features=PackedStringArray("4.3", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,6 +21,7 @@ EventBus="*res://scripts/autoloads/EventBus.cs"
 GameManager="*res://scripts/autoloads/GameManager.cs"
 QuestManager="*res://scripts/autoloads/QuestManager.cs"
 DialogueManager="*res://scripts/autoloads/DialogueManager.cs"
+AudioManager="*res://scripts/autoloads/AudioManager.cs"
 
 [dotnet]
 

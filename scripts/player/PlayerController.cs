@@ -149,6 +149,8 @@ namespace RPG3D.Player
         {
             _attackTimer = AttackCooldown;
 
+            AudioManager.Instance?.PlaySwordSwing();
+
             _weaponHitbox.Damage = Stats.CurrentAttack;
             _weaponHitbox.OwnerBody = this;
             _weaponHitbox.ActivateForDuration(0.2f);

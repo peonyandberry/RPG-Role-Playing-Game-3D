@@ -121,6 +121,7 @@ namespace RPG3D.Components
                 if (OwnerStats != null)
                 {
                     OwnerStats.Heal(slot.Item.EffectValue);
+                    AudioManager.Instance?.PlayHeal();
                     EventBus.Instance?.EmitSignal(EventBus.SignalName.NotificationRequested, $"Used {slot.Item.ItemName} (+{slot.Item.EffectValue} HP)");
                 }
 
