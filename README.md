@@ -10,6 +10,16 @@ A complete 3D Action/Role-Playing Game built with **Godot Engine 4 (.NET / C#)**
 
 Talk to the Village Elder to accept the "Slime Threat in the Valley" quest, hunt down the three Forest Slimes roaming the arena, watch your floating damage numbers fly, drink Health Potions to stay alive, and return to the Elder to claim 150 EXP and two Health Potions. Chain EXP into level-ups that permanently boost your HP, Attack, and Defense.
 
+## Screenshots
+
+| Main Menu | NPC Dialogue & Quest System |
+| :---: | :---: |
+| ![Main Menu](docs/screenshots/01_main_menu.png) | ![NPC Dialogue](docs/screenshots/02_dialogue_quest.png) |
+
+| Real-Time Combat & Floating Damage | Inventory & Character Stats |
+| :---: | :---: |
+| ![Combat Gameplay](docs/screenshots/03_combat_slimes.png) | ![Inventory UI](docs/screenshots/04_inventory_stats.png) |
+
 ## Key Features Implemented
 
 - **Third-Person Character Controller & SpringArm Camera** — physics-based `CharacterBody3D` movement (walk, sprint, jump, gravity), mouse-look camera with pitch clamping and wall-safe `SpringArm3D` (`PlayerController`, `CameraRig`).
