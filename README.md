@@ -1,30 +1,34 @@
-# RPG (Role-Playing Game) 3D
+# RPG (Role-Playing Game) 3D - Godot Engine (C#)
 
-A 3D RPG built with **Godot 4.x** (GDScript, Forward+ renderer).
+Projek permainan 3D Action/Role-Playing Game (RPG) yang dibangunkan menggunakan Godot Engine 4 (.NET / C#).
 
-## Development Phases
+## Ciri-Ciri Utama (Dirancang)
 
-1. Project setup, architecture & Git
-2. Core player controller & 3D world prototyping (greyboxing)
-3. Data architecture & core RPG systems (stats, inventory, event bus)
-4. Combat system & enemy AI
-5. NPC interaction, dialogue & quest system
-6. UI/UX & HUD integration
-7. Polish, audio, testing & debugging
-8. Documentation & build release
+- **Kawalan Pemain 3D & Kamera:** Pergerakan lancar berasaskan fizik (`CharacterBody3D`) dan kamera orang ketiga (`SpringArm3D`).
+- **Sistem Pertarungan (Combat):** Sistem Hitbox/Hurtbox modular dan AI musuh berasaskan State Machine.
+- **Sistem Naik Tahap (Leveling & Stats):** Pengurusan HP, Stamina, EXP, dan peningkatan atribut watak.
+- **Sistem Inventori:** Pengurusan item, peralatan (equipment), dan bahan guna habis (consumables) menggunakan Godot Resource.
+- **Dialog NPC & Pencarian (Quests):** Sistem interaksi NPC bercabang dan penjejakan misi (Quest Log).
 
-## Folder Structure
+## Keperluan Sistem (Pembangunan)
 
-- `assets/` — raw files (models, textures, audio, fonts)
-- `scenes/` — `.tscn` files (characters, levels, UI)
-- `scripts/` — GDScript files (autoloads, components, player, resources)
-- `data/` — `.tres` / `.json` game data (items, quests, dialogue)
-- `addons/` — third-party plugins
+- Godot Engine 4.x (.NET Version)
+- .NET SDK 8.0 (atau versi yang disokong oleh Godot 4 anda)
+- IDE: Visual Studio Code (dengan sambungan C# Dev Kit) atau JetBrains Rider
 
-## Controls
+## Kawalan Asas
 
-To be documented as gameplay features are implemented.
+| Kekunci / Tetikus | Tindakan |
+| --- | --- |
+| W, A, S, D | Bergerak |
+| Shift | Lari Pecut (Sprint) |
+| Space | Lompat |
+| Tetikus | Kawal Kamera |
+| Klik Kiri | Serang |
+| E | Berinteraksi (NPC / Peti / Item) |
+| I / Tab | Buka / Tutup Inventori |
+| J | Buka Jurnal Misi (Quest Log) |
 
-## License
+## Lesen
 
-MIT (to be finalized at release).
+Projek ini dilesenkan di bawah [MIT License](LICENSE).
