@@ -1,7 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/PlayerController.cs" id="1_player_ctrl"]
 [ext_resource type="Script" path="res://scripts/player/CameraRig.cs" id="2_cam_rig"]
+[ext_resource type="Script" path="res://scripts/components/HealthStatsComponent.cs" id="3_health_stats"]
+[ext_resource type="Script" path="res://scripts/components/InventoryComponent.cs" id="4_inventory"]
+[ext_resource type="Resource" path="res://data/PlayerStats.tres" id="5_player_stats"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -30,6 +33,16 @@ mesh = SubResource("CapsuleMesh_visual")
 [node name="VisorMesh" type="MeshInstance3D" parent="VisualModel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.32)
 mesh = SubResource("BoxMesh_visor")
+
+[node name="HealthStatsComponent" type="Node" parent="."]
+script = ExtResource("3_health_stats")
+IsPlayer = true
+BaseStats = ExtResource("5_player_stats")
+
+[node name="InventoryComponent" type="Node" parent="."]
+script = ExtResource("4_inventory")
+MaxSlots = 20
+OwnerStats = NodePath("../HealthStatsComponent")
 
 [node name="CameraRig" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)

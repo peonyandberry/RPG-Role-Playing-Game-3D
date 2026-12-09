@@ -1,5 +1,6 @@
 using Godot;
 using RPG3D.Autoloads;
+using RPG3D.Components;
 using System;
 
 namespace RPG3D.Player
@@ -20,6 +21,10 @@ namespace RPG3D.Player
         private Node3D _cameraRig;
         private Node3D _visualModel;
 
+        // Komponen RPG pemain
+        public HealthStatsComponent Stats { get; private set; }
+        public InventoryComponent Inventory { get; private set; }
+
         // Ambil nilai graviti lalai daripada tetapan projek Godot
         private float _gravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
 
@@ -27,6 +32,22 @@ namespace RPG3D.Player
         {
             _cameraRig = GetNode<Node3D>("CameraRig");
             _visualModel = GetNode<Node3D>("VisualModel");
+
+            Stats = GetNode<HealthStatsComponent>("HealthStatsComponent");
+            Inventory = GetNode<InventoryComponent>("InventoryComponent");
+
+            // Pemain menerima EXP secara automatik apabila mana-mana musuh dikalahkan
+            EventBus.Instance.EnemyDefeated += OnEnemyDefeated;
+        }
+
+        public override void _ExitTree()
+        {
+            EventBus.Instance.EnemyDefeated -= OnEnemyDefeated;
+        }
+
+        private void OnEnemyDefeated(string enemyId, int expReward)
+        {
+            Stats?.AddExp(expReward);
         }
 
         public override void _PhysicsProcess(double delta)

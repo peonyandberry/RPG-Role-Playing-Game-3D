@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StatsData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/StatsData.cs" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+CharacterName = "Hero"
+StartingLevel = 1
+BaseMaxHealth = 100.0
+BaseAttack = 15.0
+BaseDefense = 5.0
+BaseExpToNextLevel = 100
+ExpGrowthMultiplier = 1.5
+HealthPerLevel = 20.0
+AttackPerLevel = 4.0
+DefensePerLevel = 2.0

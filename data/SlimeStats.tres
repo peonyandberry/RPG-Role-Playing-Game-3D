@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="StatsData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/StatsData.cs" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+CharacterName = "Forest Slime"
+StartingLevel = 1
+BaseMaxHealth = 45.0
+BaseAttack = 8.0
+BaseDefense = 2.0
+BaseExpToNextLevel = 0
+ExpGrowthMultiplier = 1.5
+HealthPerLevel = 0.0
+AttackPerLevel = 0.0
+DefensePerLevel = 0.0

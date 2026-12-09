@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/QuestData.cs" id="1_quest"]
+[ext_resource type="Resource" path="res://data/HealthPotion.tres" id="2_potion"]
+
+[resource]
+script = ExtResource("1_quest")
+QuestId = "quest_slime_hunt"
+Title = "Slime Threat in the Valley"
+Description = "Defeat 3 Forest Slimes in the arena."
+ObjectiveType = 0
+TargetId = "enemy_slime"
+TargetAmount = 3
+ExpReward = 150
+ItemReward = ExtResource("2_potion")
+ItemRewardQuantity = 2
