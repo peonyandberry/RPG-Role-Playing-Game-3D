@@ -25,7 +25,7 @@ AudioManager="*res://scripts/autoloads/AudioManager.cs"
 
 [dotnet]
 
-project/assembly_name="RPG (Role-Playing Game) 3D"
+project/assembly_name="RPG3D"
 
 [input]
 
