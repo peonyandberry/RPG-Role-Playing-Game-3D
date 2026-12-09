@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/PlayerController.cs" id="1_player_ctrl"]
 [ext_resource type="Script" path="res://scripts/player/CameraRig.cs" id="2_cam_rig"]
 [ext_resource type="Script" path="res://scripts/components/HealthStatsComponent.cs" id="3_health_stats"]
 [ext_resource type="Script" path="res://scripts/components/InventoryComponent.cs" id="4_inventory"]
 [ext_resource type="Resource" path="res://data/PlayerStats.tres" id="5_player_stats"]
+[ext_resource type="Script" path="res://scripts/components/HitboxComponent.cs" id="6_hitbox"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
@@ -17,7 +18,13 @@ height = 1.8
 [sub_resource type="BoxMesh" id="BoxMesh_visor"]
 size = Vector3(0.45, 0.15, 0.25)
 
-[node name="Player" type="CharacterBody3D"]
+[sub_resource type="BoxMesh" id="BoxMesh_sword"]
+size = Vector3(0.15, 0.15, 1.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_weapon"]
+size = Vector3(0.8, 0.8, 1.2)
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
 script = ExtResource("1_player_ctrl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
@@ -33,6 +40,19 @@ mesh = SubResource("CapsuleMesh_visual")
 [node name="VisorMesh" type="MeshInstance3D" parent="VisualModel"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.32)
 mesh = SubResource("BoxMesh_visor")
+
+[node name="WeaponPivot" type="Node3D" parent="VisualModel"]
+
+[node name="SwordMesh" type="MeshInstance3D" parent="VisualModel/WeaponPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -0.8)
+mesh = SubResource("BoxMesh_sword")
+
+[node name="HitboxComponent" type="Area3D" parent="VisualModel/WeaponPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, -0.9)
+script = ExtResource("6_hitbox")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VisualModel/WeaponPivot/HitboxComponent"]
+shape = SubResource("BoxShape3D_weapon")
 
 [node name="HealthStatsComponent" type="Node" parent="."]
 script = ExtResource("3_health_stats")

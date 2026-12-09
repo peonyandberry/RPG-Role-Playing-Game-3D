@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/enemies/EnemyAI.cs" id="1_enemy_ai"]
+[ext_resource type="Script" path="res://scripts/components/HealthStatsComponent.cs" id="2_health_stats"]
+[ext_resource type="Script" path="res://scripts/components/HitboxComponent.cs" id="3_hitbox"]
+[ext_resource type="Script" path="res://scripts/components/HurtboxComponent.cs" id="4_hurtbox"]
+[ext_resource type="Resource" path="res://data/SlimeStats.tres" id="5_slime_stats"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_body"]
+radius = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_visual"]
+radius = 0.5
+height = 1.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_slime"]
+transparency = 1
+albedo_color = Color(0.3, 0.85, 0.35, 0.85)
+roughness = 0.15
+metallic = 0.3
+emission = Color(0, 0, 0, 1)
+
+[node name="SlimeEnemy" type="CharacterBody3D"]
+script = ExtResource("1_enemy_ai")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_body")
+
+[node name="VisualModel" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("SphereMesh_visual")
+surface_material_override/0 = SubResource("StandardMaterial3D_slime")
+
+[node name="HealthStatsComponent" type="Node" parent="."]
+script = ExtResource("2_health_stats")
+IsPlayer = false
+BaseStats = ExtResource("5_slime_stats")
+
+[node name="HurtboxComponent" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+script = ExtResource("4_hurtbox")
+OwnerBody = NodePath("..")
+HealthStats = NodePath("../HealthStatsComponent")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HurtboxComponent"]
+shape = SubResource("SphereShape3D_body")
+
+[node name="HitboxComponent" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.6)
+script = ExtResource("3_hitbox")
+KnockbackForce = 4.0
+OwnerBody = NodePath("..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitboxComponent"]
+shape = SubResource("SphereShape3D_body")

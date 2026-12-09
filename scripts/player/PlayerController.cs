@@ -16,10 +16,15 @@ namespace RPG3D.Player
         [Export] public float SprintSpeed { get; set; } = 8.5f;
         [Export] public float JumpVelocity { get; set; } = 6.0f;
         [Export] public float RotationSpeed { get; set; } = 12.0f;
+        [ExportGroup("Combat Settings")]
+        [Export] public float AttackCooldown { get; set; } = 0.5f;
 
         // Rujukan nod anak
         private Node3D _cameraRig;
         private Node3D _visualModel;
+        private Node3D _weaponPivot;
+        private HitboxComponent _weaponHitbox;
+        private float _attackTimer = 0.0f;
 
         // Komponen RPG pemain
         public HealthStatsComponent Stats { get; private set; }
@@ -35,9 +40,14 @@ namespace RPG3D.Player
 
             Stats = GetNode<HealthStatsComponent>("HealthStatsComponent");
             Inventory = GetNode<InventoryComponent>("InventoryComponent");
+            _weaponPivot = GetNode<Node3D>("VisualModel/WeaponPivot");
+            _weaponHitbox = GetNode<HitboxComponent>("VisualModel/WeaponPivot/HitboxComponent");
 
             // Pemain menerima EXP secara automatik apabila mana-mana musuh dikalahkan
             EventBus.Instance.EnemyDefeated += OnEnemyDefeated;
+
+            // Apabila HP mencapai 0, tamatkan permainan (Game Over)
+            Stats.Died += OnPlayerDied;
         }
 
         public override void _ExitTree()
@@ -54,6 +64,11 @@ namespace RPG3D.Player
         {
             float dt = (float)delta;
             Vector3 velocity = Velocity;
+
+            if (_attackTimer > 0.0f)
+            {
+                _attackTimer -= dt;
+            }
 
             // 1. Aplikasikan Graviti apabila berada di udara
             if (!IsOnFloor())
@@ -112,6 +127,14 @@ namespace RPG3D.Player
 
         public override void _UnhandledInput(InputEvent @event)
         {
+            // Serangan jarak dekat (Klik Kiri)
+            if (@event.IsActionPressed("attack") &&
+                GameManager.Instance.CurrentState == GameManager.GameState.Playing &&
+                _attackTimer <= 0.0f && !Stats.IsDead)
+            {
+                PerformAttack();
+            }
+
             // Butang kecemasan (ESC) untuk membebaskan kursor tetikus semasa ujian
             if (@event.IsActionPressed("ui_cancel"))
             {
@@ -120,6 +143,27 @@ namespace RPG3D.Player
                 else if (GameManager.Instance.CurrentState == GameManager.GameState.Paused)
                     GameManager.Instance.SetGameState(GameManager.GameState.Playing);
             }
+        }
+
+        private void PerformAttack()
+        {
+            _attackTimer = AttackCooldown;
+
+            _weaponHitbox.Damage = Stats.CurrentAttack;
+            _weaponHitbox.OwnerBody = this;
+            _weaponHitbox.ActivateForDuration(0.2f);
+
+            // Animasi ayunan pedang (slash) menggunakan Tween
+            Vector3 originalRot = _weaponPivot.Rotation;
+            Tween slash = CreateTween();
+            slash.TweenProperty(_weaponPivot, "rotation", new Vector3(originalRot.X, originalRot.Y, originalRot.Z - Mathf.DegToRad(90.0f)), 0.1f);
+            slash.TweenProperty(_weaponPivot, "rotation", originalRot, 0.15f);
+        }
+
+        private void OnPlayerDied()
+        {
+            EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "You have fallen in battle!");
+            GameManager.Instance.SetGameState(GameManager.GameState.GameOver);
         }
     }
 }
