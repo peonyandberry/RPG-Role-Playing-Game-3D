@@ -1,0 +1,104 @@
+using Godot;
+using RPG3D.Autoloads;
+using System;
+
+namespace RPG3D.Player
+{
+    /// <summary>
+    /// Mengawal pergerakan fizikal pemain dalam dunia 3D (Berjalan, Lari Pecut, Lompat)
+    /// relatif kepada arah pandangan kamera.
+    /// </summary>
+    public partial class PlayerController : CharacterBody3D
+    {
+        [ExportGroup("Movement Settings")]
+        [Export] public float WalkSpeed { get; set; } = 5.0f;
+        [Export] public float SprintSpeed { get; set; } = 8.5f;
+        [Export] public float JumpVelocity { get; set; } = 6.0f;
+        [Export] public float RotationSpeed { get; set; } = 12.0f;
+
+        // Rujukan nod anak
+        private Node3D _cameraRig;
+        private Node3D _visualModel;
+
+        // Ambil nilai graviti lalai daripada tetapan projek Godot
+        private float _gravity = ProjectSettings.GetSetting("physics/3d/default_gravity").AsSingle();
+
+        public override void _Ready()
+        {
+            _cameraRig = GetNode<Node3D>("CameraRig");
+            _visualModel = GetNode<Node3D>("VisualModel");
+        }
+
+        public override void _PhysicsProcess(double delta)
+        {
+            float dt = (float)delta;
+            Vector3 velocity = Velocity;
+
+            // 1. Aplikasikan Graviti apabila berada di udara
+            if (!IsOnFloor())
+            {
+                velocity.Y -= _gravity * dt;
+            }
+
+            // Jika permainan sedang dijeda, dalam dialog, atau dalam menu, hentikan input pergerakan
+            if (GameManager.Instance != null && GameManager.Instance.CurrentState != GameManager.GameState.Playing)
+            {
+                velocity.X = Mathf.MoveToward(velocity.X, 0, WalkSpeed);
+                velocity.Z = Mathf.MoveToward(velocity.Z, 0, WalkSpeed);
+                Velocity = velocity;
+                MoveAndSlide();
+                return;
+            }
+
+            // 2. Kawalan Lompatan
+            if (Input.IsActionJustPressed("jump") && IsOnFloor())
+            {
+                velocity.Y = JumpVelocity;
+            }
+
+            // 3. Dapatkan Input Arah (WASD / Anak Panah)
+            Vector2 inputDir = Input.GetVector("move_left", "move_right", "move_forward", "move_backward");
+
+            // Kira arah pergerakan relatif kepada putaran mendatar (Yaw) CameraRig
+            Basis cameraBasis = _cameraRig.GlobalTransform.Basis;
+            Vector3 direction = (cameraBasis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
+            direction.Y = 0; // Pastikan pergerakan kekal mendatar
+
+            // Tentukan kelajuan (Berjalan atau Lari Pecut)
+            float currentSpeed = Input.IsActionPressed("sprint") ? SprintSpeed : WalkSpeed;
+
+            if (direction != Vector3.Zero)
+            {
+                velocity.X = direction.X * currentSpeed;
+                velocity.Z = direction.Z * currentSpeed;
+
+                // Putar model visual watak secara lancar menghadap arah pergerakan
+                float targetAngle = Mathf.Atan2(-direction.X, -direction.Z);
+                Vector3 currentRot = _visualModel.Rotation;
+                currentRot.Y = Mathf.LerpAngle(currentRot.Y, targetAngle, RotationSpeed * dt);
+                _visualModel.Rotation = currentRot;
+            }
+            else
+            {
+                // Perlahankan pergerakan sehingga berhenti
+                velocity.X = Mathf.MoveToward(Velocity.X, 0, currentSpeed);
+                velocity.Z = Mathf.MoveToward(Velocity.Z, 0, currentSpeed);
+            }
+
+            Velocity = velocity;
+            MoveAndSlide();
+        }
+
+        public override void _UnhandledInput(InputEvent @event)
+        {
+            // Butang kecemasan (ESC) untuk membebaskan kursor tetikus semasa ujian
+            if (@event.IsActionPressed("ui_cancel"))
+            {
+                if (GameManager.Instance.CurrentState == GameManager.GameState.Playing)
+                    GameManager.Instance.SetGameState(GameManager.GameState.Paused);
+                else if (GameManager.Instance.CurrentState == GameManager.GameState.Paused)
+                    GameManager.Instance.SetGameState(GameManager.GameState.Playing);
+            }
+        }
+    }
+}
