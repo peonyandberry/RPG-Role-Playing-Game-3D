@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="DialogueData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/DialogueData.cs" id="1_dialogue"]
+[ext_resource type="Resource" path="res://data/FirstQuest.tres" id="2_quest"]
+
+[resource]
+script = ExtResource("1_dialogue")
+NpcName = "Village Elder"
+GreetingLines = PackedStringArray("Greetings, traveler! Forest Slimes have overrun our valley.", "Please defeat 3 Forest Slimes and return to me for a reward.")
+InProgressLines = PackedStringArray("The Forest Slimes are still roaming the arena. Be careful out there!")
+ReadyToTurnInLines = PackedStringArray("Incredible work! The valley is safe once more.", "Take this experience and these Health Potions as our thanks.")
+CompletedLines = PackedStringArray("Thank you again for saving our village, hero!")
+AssociatedQuest = ExtResource("2_quest")

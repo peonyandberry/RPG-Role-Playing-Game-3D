@@ -41,6 +41,9 @@ namespace RPG3D.Autoloads
         public delegate void DialogueStartedEventHandler(string npcName);
 
         [Signal]
+        public delegate void DialogueLineUpdatedEventHandler(string speakerName, string lineText, int currentIndex, int totalLines);
+
+        [Signal]
         public delegate void DialogueEndedEventHandler();
 
         [Signal]

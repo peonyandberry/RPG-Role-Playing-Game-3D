@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/npcs/NpcController.cs" id="1_npc_ctrl"]
+[ext_resource type="Script" path="res://scripts/components/InteractableComponent.cs" id="2_interactable"]
+[ext_resource type="Resource" path="res://data/ElderDialogue.tres" id="3_dialogue"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_robe"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_hat"]
+size = Vector3(0.5, 0.12, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_beard"]
+size = Vector3(0.25, 0.4, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_robe"]
+albedo_color = Color(0.2, 0.35, 0.8, 1)
+metallic = 0.2
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(0.9, 0.75, 0.25, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_interact"]
+radius = 2.5
+
+[node name="VillageElder" type="CharacterBody3D"]
+script = ExtResource("1_npc_ctrl")
+Dialogue = ExtResource("3_dialogue")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualModel" type="Node3D" parent="."]
+
+[node name="RobeMesh" type="MeshInstance3D" parent="VisualModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_robe")
+surface_material_override/0 = SubResource("StandardMaterial3D_robe")
+
+[node name="HatMesh" type="MeshInstance3D" parent="VisualModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.85, 0)
+mesh = SubResource("BoxMesh_hat")
+surface_material_override/0 = SubResource("StandardMaterial3D_gold")
+
+[node name="BeardMesh" type="MeshInstance3D" parent="VisualModel"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.35)
+mesh = SubResource("BoxMesh_beard")
+surface_material_override/0 = SubResource("StandardMaterial3D_robe")
+
+[node name="InteractableComponent" type="Area3D" parent="."]
+script = ExtResource("2_interactable")
+PromptMessage = "[E] Talk to Village Elder"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractableComponent"]
+shape = SubResource("SphereShape3D_interact")
