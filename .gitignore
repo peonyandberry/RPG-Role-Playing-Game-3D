@@ -2,12 +2,10 @@
 .godot/
 /android/
 
-# C# / .NET / Mono specific ignores
+# C# / .NET / Mono specific ignores (note: .csproj and .sln are tracked for Godot .NET projects)
 .mono/
 data_*/
 mono_crash.*.json
-*.csproj
-*.sln
 *.user
 *.suo
 *.cache

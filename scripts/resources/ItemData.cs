@@ -22,7 +22,7 @@ namespace RPG3D.Resources
         [ExportGroup("General Info")]
         [Export] public string ItemId { get; set; } = "item_001";
         [Export] public string ItemName { get; set; } = "Health Potion";
-        [Export(PropertyHint.MultilineText)] public string Description { get; set; } = "Memulihkan 30 HP.";
+        [Export(PropertyHint.MultilineText)] public string Description { get; set; } = "Restores 30 HP.";
         [Export] public Texture2D Icon { get; set; }
         [Export] public ItemType Type { get; set; } = ItemType.Consumable;
 

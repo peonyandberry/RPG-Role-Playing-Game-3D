@@ -114,7 +114,7 @@ namespace RPG3D.Components
 
             EmitHealthSignals();
             EventBus.Instance?.EmitSignal(EventBus.SignalName.PlayerLeveledUp, CurrentLevel);
-            EventBus.Instance?.EmitSignal(EventBus.SignalName.NotificationRequested, $"Tahniah! Anda mencapai Tahap {CurrentLevel}!");
+            EventBus.Instance?.EmitSignal(EventBus.SignalName.NotificationRequested, $"Congratulations! You reached Level {CurrentLevel}!");
         }
 
         private void Die()

@@ -18,8 +18,8 @@ namespace RPG3D.Resources
 
         [ExportGroup("Quest Details")]
         [Export] public string QuestId { get; set; } = "quest_001";
-        [Export] public string Title { get; set; } = "Ancaman Slime di Lembah";
-        [Export(PropertyHint.MultilineText)] public string Description { get; set; } = "Kalahkan 3 ekor musuh di kawasan ujian.";
+        [Export] public string Title { get; set; } = "Slime Threat in the Valley";
+        [Export(PropertyHint.MultilineText)] public string Description { get; set; } = "Defeat 3 enemies in the test arena.";
 
         [ExportGroup("Objective")]
         [Export] public QuestObjectiveType ObjectiveType { get; set; } = QuestObjectiveType.DefeatEnemies;

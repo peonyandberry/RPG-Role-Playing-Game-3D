@@ -64,7 +64,7 @@ namespace RPG3D.Components
             {
                 if (Slots.Count >= MaxSlots)
                 {
-                    EventBus.Instance?.EmitSignal(EventBus.SignalName.NotificationRequested, "Inventori sudah penuh!");
+                    EventBus.Instance?.EmitSignal(EventBus.SignalName.NotificationRequested, "Inventory is full!");
                     EventBus.Instance?.EmitSignal(EventBus.SignalName.InventoryUpdated);
                     return false;
                 }
@@ -121,7 +121,7 @@ namespace RPG3D.Components
                 if (OwnerStats != null)
                 {
                     OwnerStats.Heal(slot.Item.EffectValue);
-                    EventBus.Instance?.EmitSignal(EventBus.SignalName.NotificationRequested, $"Menggunakan {slot.Item.ItemName} (+{slot.Item.EffectValue} HP)");
+                    EventBus.Instance?.EmitSignal(EventBus.SignalName.NotificationRequested, $"Used {slot.Item.ItemName} (+{slot.Item.EffectValue} HP)");
                 }
 
                 slot.Quantity--;
